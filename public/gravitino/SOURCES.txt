@@ -1,0 +1,10 @@
+The landscape (background.png), wordmark (apache-gravitino.svg), and symbol (logo.svg)
+are unmodified assets from the Apache Gravitino website.
+
+https://gravitino.apache.org/img/background.png
+https://gravitino.apache.org/img/apache-gravitino.svg
+https://gravitino.apache.org/img/logo.svg
+https://github.com/apache/gravitino-site/tree/main/static/img
+
+Upstream license and notice accompany the assets in this directory.
+Apache Gravitino is a trademark of The Apache Software Foundation.

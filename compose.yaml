@@ -1,0 +1,29 @@
+services:
+  skg-source:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: workshop
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  skg-catalog:
+    image: apache/gravitino:1.2.0
+    # The 1.2.0 image reads these properties from its config before starting.
+    entrypoint:
+      - /bin/bash
+      - -ec
+      - |
+        printf '\n%s\n' 'gravitino.audit.enabled = true' 'gravitino.audit.writer.file.flushIntervalSecs = 0' >> /root/gravitino/conf/gravitino.conf
+        exec /bin/bash /root/gravitino/bin/start-gravitino.sh
+    ports:
+      - "127.0.0.1:${GRAVITINO_PORT:-8090}:8090"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8090/api/version"]
+      interval: 2s
+      timeout: 3s
+      retries: 60

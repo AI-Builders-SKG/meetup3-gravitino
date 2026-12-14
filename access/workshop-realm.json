@@ -1,0 +1,47 @@
+{
+  "realm": "workshop",
+  "enabled": true,
+  "sslRequired": "none",
+  "clientScopes": [
+    {
+      "name": "gravitino-api",
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "Gravitino audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "gravitino",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "workshop-admin",
+      "protocol": "openid-connect",
+      "secret": "${WORKSHOP_ADMIN_SECRET}",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": ["gravitino-api"]
+    },
+    {
+      "clientId": "sales-agent",
+      "protocol": "openid-connect",
+      "secret": "${WORKSHOP_AGENT_SECRET}",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": ["gravitino-api"]
+    }
+  ]
+}
